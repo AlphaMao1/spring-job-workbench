@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>春招投递工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f2922'/%3E%3Cpath d='M9 17.5L13.8 22L23.5 11' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      /* Daylight Studio × Spring Pine Palette */
+      --rail-bg: #0f241f;
+      --rail-surface: #17332c;
+      --rail-border: rgba(255, 255, 255, 0.1);
+      --rail-ink: #f2f7f5;
+      --rail-muted: #9db6ae;
+      --rail-accent: #34d399;
+
+      --bg-page: #f2f5f3;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2ef;
+      --bg-hover: #f7faf8;
+      --border: #dce5e0;
+      --border-strong: #c3d1ca;
+
+      --ink: #11211c;
+      --ink-secondary: #3b4f48;
+      --ink-muted: #586d66;
+
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 1px 2px rgba(15, 36, 31, 0.04), 0 8px 24px rgba(15, 36, 31, 0.035);
+      --shadow-focus: 0 2px 6px rgba(4, 120, 87, 0.12), 0 12px 28px rgba(15, 36, 31, 0.06);
+
+      --font-sans: "PingFang SC", "Microsoft YaHei UI", "HarmonyOS Sans SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      /* Strict 3-size body discipline (plus exempt brand wordmark / KPI numerals) */
+      --text-sm: 0.875rem;      /* 14px */
+      --text-body: 0.9375rem;   /* 15px */
+      --text-heading: 1.125rem; /* 18px */
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-page);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-size: var(--text-body);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell: Deep Pine Command Rail + Daylight Mineral Canvas */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+
+    /* Left Command Rail */
+    .rail {
+      background: linear-gradient(180deg, #0e241f 0%, #122c26 55%, #0c1f1a 100%);
+      color: var(--rail-ink);
+      padding: 22px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      min-width: 0;
+      border-right: 1px solid rgba(15, 36, 31, 0.2);
+    }
+
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-inline: 4px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: var(--text-sm);
+      color: var(--rail-muted);
+      line-height: 1.3;
+    }
+
+    /* Candidate Profile Card with Real 1-inch ID Photo right inside Sidebar */
+    .candidate-card {
+      background-color: var(--rail-surface);
+      border: 1px solid var(--rail-border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rail-photo {
+      width: 50px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background-color: #438edb;
+      flex-shrink: 0;
+    }
+
+    .rail-photo-empty {
+      width: 50px;
+      height: 70px;
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--rail-muted);
+      flex-shrink: 0;
+    }
+
+    .candidate-name {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .candidate-meta {
+      margin: 3px 0 0;
+      font-size: var(--text-sm);
+      color: var(--rail-muted);
+      line-height: 1.35;
+    }
+
+    /* Accessible Vertical Tablist in Sidebar */
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-nav [role="tab"] {
+      position: relative;
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px 11px 16px;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--rail-muted);
+      text-align: left;
+      gap: 10px;
+    }
+
+    .rail-nav [role="tab"]:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .rail-nav [role="tab"][aria-selected="true"] {
+      background-color: rgba(52, 211, 153, 0.14);
+      color: #ffffff;
+    }
+
+    /* Non-color shape indicator per tabs guide (border on ::before, never box-shadow/bg alone) */
+    .rail-nav [role="tab"][aria-selected="true"]::before {
+      content: "";
+      position: absolute;
+      inset-block: 7px;
+      inset-inline-start: 0;
+      border-inline-start: 3.5px solid var(--rail-accent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* Progress Ring Widget in Sidebar */
+    .rail-ring-card {
+      background-color: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--rail-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 58px;
+      height: 58px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .ring-title {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .ring-sub {
+      margin: 3px 0 0;
+      font-size: var(--text-sm);
+      color: var(--rail-muted);
+      line-height: 1.35;
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      display: grid;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rail-border);
+    }
+
+    .btn-rail {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.07);
+      color: var(--rail-ink);
+      border: 1px solid var(--rail-border);
+      padding: 9px 12px;
+      justify-content: center;
+    }
+
+    .btn-rail:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .rail-sync {
+      font-size: var(--text-sm);
+      color: var(--rail-muted);
+      text-align: center;
+      margin: 2px 0 0;
+    }
+
+    /* Main Workspace Canvas */
+    .main-stage {
+      padding: 22px 26px 44px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .stage-sub {
+      margin: 3px 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Buttons */
+    button, .btn-link {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.2;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:focus-visible, .btn-link:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 8px 13px;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 8px 13px;
+    }
+
+    .btn-danger:hover {
+      background-color: #fee2e2;
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid transparent;
+      padding: 6px 9px;
+    }
+
+    .btn-quiet:hover {
+      background-color: var(--accent-soft);
+    }
+
+    select, input[type="text"], input[type="url"], input[type="search"], textarea {
+      font-family: inherit;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+    }
+
+    /* IMPORTANT per tabs guide: zero padding/border/margin/bg on [role="tabpanel"] itself */
+    [role="tabpanel"] {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      min-width: 0;
+    }
+
+    .panel-body {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* High-craft Bento Command Strip (Visual Hook for Xiaohongshu Feed) */
+    .bento-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 14px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .bento-card.pine-feature {
+      background: linear-gradient(135deg, #0f2c24 0%, #154236 60%, #0e5a45 100%);
+      border-color: #0e4a39;
+      color: #ffffff;
+    }
+
+    .bento-card.amber-focus {
+      background: linear-gradient(180deg, #fffdf5 0%, #fff8e1 100%);
+      border-color: #f3d58d;
+    }
+
+    .bento-title {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pine-feature .bento-title {
+      color: #e6f7f0;
+    }
+
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .funnel-col {
+      display: grid;
+      gap: 5px;
+    }
+
+    .funnel-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .funnel-bar-track {
+      height: 6px;
+      border-radius: 99px;
+      background-color: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background-color: #34d399;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .funnel-bar-fill.is-amber {
+      background-color: #fbbf24;
+    }
+
+    .funnel-label {
+      font-size: var(--text-sm);
+      color: #b8d8cc;
+      white-space: nowrap;
+    }
+
+    .focus-metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .focus-big {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--warn);
+      line-height: 1;
+    }
+
+    .focus-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: #6b4c14;
+      line-height: 1.45;
+    }
+
+    .quick-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-copy-btn {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      text-align: left;
+      overflow: hidden;
+      font-size: var(--text-sm);
+    }
+
+    .quick-copy-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .quick-copy-key {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .quick-copy-val {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .queue-add-btn {
+      width: calc(100% - 28px);
+      margin: 12px 14px 14px;
+      padding: 11px 14px;
+      border: 1.5px dashed var(--border-strong);
+      background-color: var(--bg-hover);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .queue-add-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Master-Detail Split Workspace (All hero selling points visible in 1 screenshot!) */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.28fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .surface-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .surface-title {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .surface-sub {
+      margin: 2px 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .filter-bar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background-color: var(--bg-hover);
+    }
+
+    .filter-bar input[type="search"] {
+      flex: 1 1 140px;
+      min-width: 130px;
+    }
+
+    /* Left Job Queue List */
+    .job-list {
+      display: grid;
+    }
+
+    .job-card {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      background-color: var(--bg-surface);
+      border-inline-start: 3.5px solid transparent;
+      transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .job-card:last-child {
+      border-bottom: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .job-card:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .job-card.is-selected {
+      background-color: #f2fbf7;
+      border-inline-start-color: var(--accent);
+    }
+
+    .job-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .company-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .company-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .job-company {
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .job-role {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .job-meta-line {
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Connected 4-node Pipeline Track */
+    .track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .track-step {
+      display: grid;
+      gap: 5px;
+    }
+
+    .track-seg {
+      height: 5px;
+      border-radius: 99px;
+      background-color: #dde5e1;
+    }
+
+    .track-seg.done {
+      background-color: var(--accent);
+    }
+
+    .track-seg.warn {
+      background-color: #d97706;
+    }
+
+    .track-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .track-step.is-done .track-label {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Semantic Status Cell */
+    .status-cell {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .status-neutral {
+      background-color: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+
+    .status-info {
+      background-color: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .status-warning {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .match-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .match-score.is-muted {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .status-ok, .status-success {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Right Persistent Live Inspector Panel */
+    .inspector-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-body {
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .inspector-section-title {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Side-by-side Resume Diff */
+    .diff-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .diff-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diff-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .diff-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+
+    .diff-before {
+      background-color: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .diff-after {
+      background-color: var(--accent-soft);
+      color: var(--ink);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Form Fill Audit Table inside Inspector */
+    .audit-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.9fr) auto minmax(0, 1.3fr);
+      gap: 12px;
+      align-items: start;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+
+    .audit-row:last-child {
+      border-bottom: none;
+    }
+
+    .audit-row.is-takeover {
+      background-color: #fffdf5;
+    }
+
+    .audit-field {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .audit-val {
+      color: var(--ink-secondary);
+    }
+
+    .audit-note {
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+      background-color: var(--bg-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .meta-edit-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Tab 2 & Tab 3 Grids & Responsive Tables */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: var(--text-sm);
+    }
+
+    table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody th, tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      background-color: var(--bg-surface);
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    input.field-input,
+    textarea.field-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    input.field-input:hover,
+    textarea.field-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    input.field-input:focus,
+    textarea.field-input:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.field-textarea {
+      resize: vertical;
+      min-height: 46px;
+      display: block;
+    }
+
+    .photo-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-hover);
+    }
+
+    .photo-thumb {
+      width: 64px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: #438edb;
+      flex-shrink: 0;
+    }
+
+    .list-divide > * {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-divide > *:last-child {
+      border-bottom: none;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .item-meta {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    .clean-list li + li {
+      margin-top: 6px;
+    }
+
+    .prose {
+      margin: 6px 0 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .prompt-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    /* Native Modal Dialogs (modern-web-guidance compliant) */
+    dialog {
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      width: min(640px, calc(100vw - 28px));
+      max-height: min(88dvh, 840px);
+      box-shadow: 0 24px 60px rgba(15, 36, 31, 0.24);
+    }
+
+    dialog.dialog-compact {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 36, 31, 0.5);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .dialog-head h1 {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      background-color: var(--bg-hover);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      background-color: var(--rail-bg);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      box-shadow: 0 12px 30px rgba(15, 36, 31, 0.25);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adaptation: Narrow KerWork Preview Pane & Mobile */
+    @media (max-width: 1120px) {
+      .bento-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bento-card.pine-feature {
+        grid-column: 1 / -1;
+      }
+      .workspace-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .rail {
+        position: static;
+        height: auto;
+        padding: 12px 16px 10px;
+        gap: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+      .rail-brand {
+        grid-column: 1 / 2;
+      }
+      .candidate-card {
+        grid-column: 2 / 3;
+        padding: 7px 11px;
+        gap: 9px;
+      }
+      .rail-photo, .rail-photo-empty {
+        width: 34px;
+        height: 46px;
+        border-radius: 6px;
+      }
+      .candidate-meta {
+        display: none;
+      }
+      .rail-ring-card {
+        display: none;
+      }
+      .rail-nav {
+        grid-column: 1 / -1;
+        min-width: 0;
+        max-width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-top: 1px solid var(--rail-border);
+        padding-top: 8px;
+      }
+      .rail-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .rail-nav [role="tab"] {
+        width: auto;
+        flex: none;
+        padding: 7px 12px 9px;
+      }
+      .rail-nav [role="tab"][aria-selected="true"]::before {
+        inset-block: auto 0;
+        inset-inline: 8px;
+        border-inline-start: none;
+        border-block-end: 3px solid var(--rail-accent);
+        border-radius: 3px 3px 0 0;
+      }
+      .rail-footer {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 8px;
+      }
+      .btn-rail {
+        width: auto;
+        padding: 6px 11px;
+      }
+      .main-stage {
+        padding: 16px 14px 36px;
+      }
+      .split-grid, .diff-grid, .form-grid, .meta-edit-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .audit-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .rail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .candidate-card {
+        grid-column: 1 / -1;
+      }
+      .candidate-meta {
+        display: block;
+      }
+      .bento-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .funnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quick-copy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Pine-Ink Command Rail -->
+    <aside class="rail" aria-label="春招工作台导航与个人名片">
+      <div class="rail-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13.5L9.8 18L19.5 7.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" id="workbenchTitle">春招投递工作台</h1>
+          <p class="brand-sub">批量定制 · 一岗一版</p>
+        </div>
+      </div>
+
+      <div class="candidate-card" id="railCandidateCard"></div>
+
+      <div class="rail-nav" role="tablist" focusgroup="tablist nomemory" aria-label="工作台视图切换">
+        <button type="button" role="tab" id="tab-pipeline" aria-selected="true" focusgroupstart>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20V10"/></svg>
+          <span>投递指挥台</span>
+        </button>
+        <button type="button" role="tab" id="tab-forms" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>网申表单与档案库</span>
+        </button>
+        <button type="button" role="tab" id="tab-sop" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>上手流程与通用话术</span>
+        </button>
+      </div>
+
+      <div class="rail-ring-card">
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5.5"/>
+            <circle id="ringProgressCircle" cx="30" cy="30" r="24" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+          </svg>
+          <span class="ring-center tabular" id="ringPercent">0%</span>
+        </div>
+        <div>
+          <p class="ring-title">自动填表推进率</p>
+          <p class="ring-sub tabular" id="ringSubText">0 / 2 岗已跑通预填</p>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <button type="button" class="btn-rail" id="exportDataBtn">保存进度备份</button>
+        <p class="rail-sync tabular" id="syncStatusLabel"></p>
+      </div>
+    </aside>
+
+    <!-- Main Daylight Workspace -->
+    <main class="main-stage">
+      <div class="stage-header">
+        <div>
+          <h2 class="stage-title" id="stageHeading">春招提前批投递指挥台</h2>
+          <p class="stage-sub" id="stageSubtitle">支持批量导入春招岗位，自动评估匹配度、一岗一版定制改简历并预填网申表，提交前由你统一把关。</p>
+        </div>
+        <div class="inspector-actions">
+          <button type="button" class="btn-secondary" id="batchImportBtn">批量导入岗位</button>
+          <button type="button" class="btn-primary" id="addJobBtn">+ 新增目标岗位</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Command Center (Bento + Master-Detail Live Inspector) -->
+      <div role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline" tabindex="0">
+        <div class="panel-body">
+          <!-- High-contrast Bento Strip -->
+          <section class="bento-strip" aria-label="春招投递概览">
+            <div class="bento-card pine-feature">
+              <div class="bento-title">
+                <span>春招投递漏斗</span>
+                <span class="tabular" id="funnelBadge" style="font-size: var(--text-sm); color: #86efac;">一岗一版 · 防盲投</span>
+              </div>
+              <div class="funnel-grid">
+                <div class="funnel-col">
+                  <span class="funnel-num tabular" id="statTotal">0</span>
+                  <div class="funnel-bar-track"><div class="funnel-bar-fill" id="barTotal" style="width: 100%;"></div></div>
+                  <span class="funnel-label">目标岗位</span>
+                </div>
+                <div class="funnel-col">
+                  <span class="funnel-num tabular" id="statResumes">0</span>
+                  <div class="funnel-bar-track"><div class="funnel-bar-fill" id="barResumes" style="width: 0%;"></div></div>
+                  <span class="funnel-label">已改简历</span>
+                </div>
+                <div class="funnel-col">
+                  <span class="funnel-num tabular" id="statPrefilled">0</span>
+                  <div class="funnel-bar-track"><div class="funnel-bar-fill is-amber" id="barPrefilled" style="width: 0%;"></div></div>
+                  <span class="funnel-label">网申预填</span>
+                </div>
+                <div class="funnel-col">
+                  <span class="funnel-num tabular" id="statSubmitted">0</span>
+                  <div class="funnel-bar-track"><div class="funnel-bar-fill" id="barSubmitted" style="width: 0%;"></div></div>
+                  <span class="funnel-label">投递推进</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card amber-focus">
+              <div class="bento-title">
+                <span>人工把关节点</span>
+                <span class="status-cell status-warning">提交前必核对</span>
+              </div>
+              <div class="focus-metric-row">
+                <span class="focus-big tabular" id="takeoverCount">0</span>
+                <span class="item-meta">个岗位停在登录或提交前</span>
+              </div>
+              <p class="focus-desc" id="takeoverHint">网申表填完后统一停在提交按钮前，扫一眼无误再亲手发，不瞎投。</p>
+            </div>
+
+            <div class="bento-card">
+              <div class="bento-title">
+                <span>高频信息一键复制</span>
+                <button type="button" class="btn-quiet" id="jumpToArchiveBtn" style="padding: 2px 6px;">全部档案</button>
+              </div>
+              <div class="quick-copy-grid" id="quickCopyGrid"></div>
+            </div>
+          </section>
+
+          <!-- Master-Detail Split Workspace -->
+          <section class="workspace-split" aria-label="岗位列表与实时详情">
+            <div class="surface">
+              <div class="surface-head">
+                <div>
+                  <h3 class="surface-title">目标岗位队列</h3>
+                  <p class="surface-sub">点击卡片切换右侧改写对比与填表清单</p>
+                </div>
+              </div>
+              <div class="filter-bar">
+                <input type="search" id="searchInput" placeholder="搜索公司 / 岗位 / 内推码" aria-label="搜索岗位">
+                <select id="statusFilter" aria-label="按阶段筛选">
+                  <option value="all">全部阶段</option>
+                  <option value="queued">待开始</option>
+                  <option value="resume_ready">已改好简历</option>
+                  <option value="form_prefilled">网申已预填 · 待核对</option>
+                  <option value="submitted">已投递</option>
+                  <option value="assessment">笔试 / 测评</option>
+                  <option value="interview">面试推进中</option>
+                  <option value="offer">已拿 Offer</option>
+                  <option value="archived">暂未通过 / 归档</option>
+                </select>
+              </div>
+              <div class="job-list" id="jobsListContainer"></div>
+              <button type="button" class="queue-add-btn" id="queueAddBtn">+ 添加下一家目标公司</button>
+            </div>
+
+            <div class="surface" id="liveInspector"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Tab 2: Form Fields & Master Resume Archive -->
+      <div role="tabpanel" id="panel-forms" aria-labelledby="tab-forms" hidden="until-found">
+        <div class="panel-body">
+          <div class="split-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <div>
+                  <h3 class="surface-title">网申高频基础信息</h3>
+                  <p class="surface-sub">只整理这一次；自动填网申表和人工补填共用同一份资料，点格子可直接修改。</p>
+                </div>
+              </div>
+              <div class="photo-card" id="idPhotoCard"></div>
+              <div tabindex="0" role="region" aria-labelledby="fields-table-caption" class="table-wrapper">
+                <table>
+                  <caption id="fields-table-caption">网申常填基础信息表</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">栏目</th>
+                      <th scope="col">填写内容（可直接修改）</th>
+                      <th scope="col">复制</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fieldsTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <div style="display: grid; gap: 16px;">
+              <section class="surface">
+                <div class="surface-head">
+                  <div>
+                    <h3 class="surface-title">网申开放题真实素材库</h3>
+                    <p class="surface-sub">补齐普通简历解析填不了的开放问答，按目标岗位要求剪裁，避免 AI 乱编。</p>
+                  </div>
+                </div>
+                <div class="list-divide" id="openQuestionsList"></div>
+              </section>
+
+              <section class="surface">
+                <div class="surface-head">
+                  <div>
+                    <h3 class="surface-title">母版简历核心经历</h3>
+                    <p class="surface-sub">所有定制简历都基于这里重排与聚焦，绝不凭空编造。</p>
+                  </div>
+                </div>
+                <div class="list-divide" id="experiencesList"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Onboarding & Universal Prompts -->
+      <div role="tabpanel" id="panel-sop" aria-labelledby="tab-sop" hidden="until-found">
+        <div class="panel-body">
+          <div class="split-grid">
+            <section class="surface">
+              <div class="surface-head">
+                <div>
+                  <h3 class="surface-title">3 分钟换成你的春招工作台</h3>
+                  <p class="surface-sub">拿到这套工作台后，换上自己的 PDF/Word 简历和一寸照即可全流程复现。</p>
+                </div>
+                <button type="button" class="btn-secondary" id="openResetBtn">清空示例，开启我的春招</button>
+              </div>
+              <div class="list-divide" id="sopStepsList"></div>
+            </section>
+
+            <section class="surface">
+              <div class="surface-head">
+                <div>
+                  <h3 class="surface-title">通用话术模板（直接发给 KerWork）</h3>
+                  <p class="surface-sub">不绑定任何公司，换上自己的岗位链接即可自动改简历、预填网申并回写看板。</p>
+                </div>
+              </div>
+              <div class="list-divide" id="quickPromptsList"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add New Job Modal -->
+  <dialog id="addJobDialog" closedby="any" aria-labelledby="addJobTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 id="addJobTitle">新增春招目标岗位</h1>
+        <p class="surface-sub">加入后自动生成专属投递话术，直接粘贴给 KerWork 即可开跑。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-secondary" value="cancel">取消</button>
+      </form>
+    </div>
+    <form id="addJobForm">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="newCompany">公司名称</label>
+            <input type="text" id="newCompany" required autofocus placeholder="例如：美团 / 携程 / 小米 / 招商银行">
+          </div>
+          <div class="form-field">
+            <label for="newRole">岗位名称</label>
+            <input type="text" id="newRole" required placeholder="例如：商业分析 / 产品经理 / 算法">
+          </div>
+          <div class="form-field">
+            <label for="newBatch">批次与城市</label>
+            <input type="text" id="newBatch" placeholder="例如：春招提前批 · 上海" value="春招提前批 · 上海">
+          </div>
+          <div class="form-field">
+            <label for="newDeadline">网申截止时间</label>
+            <input type="text" id="newDeadline" placeholder="例如：2026-12-31 或 滚动招录" value="滚动招录">
+          </div>
+          <div class="form-field">
+            <label for="newReferral">内推码（选填）</label>
+            <input type="text" id="newReferral" placeholder="有内推码可记在这里">
+          </div>
+          <div class="form-field">
+            <label for="newUrl">岗位官方链接</label>
+            <input type="url" id="newUrl" required placeholder="https://...">
+          </div>
+          <div class="form-field full">
+            <label for="newFocus">希望简历重点突出什么（选填）</label>
+            <textarea id="newFocus" rows="2" placeholder="例如：突出数据分析与实验归因，或突出用户增长与落地结果"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <span class="item-meta">加入后自动复制投递话术，直接粘进 KerWork</span>
+        <div class="inspector-actions">
+          <button type="button" class="btn-secondary" id="cancelAddJobBtn">取消</button>
+          <button type="submit" class="btn-primary">加入工作台并复制话术</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Batch Import Jobs Modal -->
+  <dialog id="batchImportDialog" closedby="any" aria-labelledby="batchImportTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 id="batchImportTitle">批量导入春招目标岗位</h1>
+        <p class="surface-sub">每行粘贴 1 个岗位（格式：公司 | 岗位 | 链接，或直接每行贴一个官网链接），导入后自动生成批量处理话术。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-secondary" value="cancel">取消</button>
+      </form>
+    </div>
+    <form id="batchImportForm">
+      <div class="dialog-body">
+        <div class="form-field full">
+          <label for="batchLinesInput">岗位清单（每行一条）</label>
+          <textarea id="batchLinesInput" rows="6" required autofocus placeholder="某科技公司 | 商业分析实习生 | https://example.com/job/1&#10;某消费品牌 | 增长策略产品 | https://example.com/job/2&#10;https://example.com/job/3"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="batchDefaultWave">统一批次标签</label>
+            <input type="text" id="batchDefaultWave" value="2027届春招提前批">
+          </div>
+          <div class="form-field">
+            <label for="batchDefaultCity">默认意向城市</label>
+            <input type="text" id="batchDefaultCity" value="上海 / 北京">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <span class="item-meta">导入后自动复制批量执行话术，发给桌面 AI 助手即可按队列依次跑完</span>
+        <div class="inspector-actions">
+          <button type="button" class="btn-secondary" id="cancelBatchBtn">取消</button>
+          <button type="submit" class="btn-primary">批量加入并复制批量话术</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reset Demo Confirmation Modal -->
+  <dialog id="resetDemoDialog" class="dialog-compact" closedby="any" aria-labelledby="resetDemoTitle">
+    <div class="dialog-head">
+      <h1 id="resetDemoTitle">清空示例，开启你的春招工作台？</h1>
+    </div>
+    <div class="dialog-body">
+      <p class="prose" style="margin: 0;">会清空当前示例岗位与示例档案，保留空白栏目方便你换上自己的资料。你也可以直接把简历放进个人资料文件夹，发一句「首次建档」话术让 KerWork 自动初始化。</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog" class="inspector-actions" style="width: 100%; justify-content: flex-end;">
+        <button type="submit" class="btn-secondary" value="cancel" autofocus>先保留示例</button>
+        <button type="submit" class="btn-danger" value="confirm">确认清空示例</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>window.__DEFAULT_ID_PHOTO__ = "data:image/jpeg;base64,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";</script>
+  <script id="workbench-data">
+/* === WORKBENCH_DATA_START === */
+// 春招工作台状态数据（由工作台规则自动维护）
+window.SPRING_WORKBENCH_DATA = {
+  "dataVersion": "2026-12-06 13:15",
+  "isDemo": true,
+  "workbenchTitle": "春招投递工作台",
+  "ownerLabel": "示例档案 · 2027 届春招提前批",
+  "idPhoto": {
+    "src": "./01_个人资料/示例_一寸证件照.jpg",
+    "title": "2027 届应届硕士 · 一寸蓝底证件照（示例）",
+    "spec": "标准一寸（295 × 413 像素 · JPG · 蓝底）",
+    "usage": "简历右上角与网申头像上传通用"
+  },
+  "statusMeta": {
+    "queued": {
+      "label": "待开始",
+      "tone": "neutral"
+    },
+    "jd_parsed": {
+      "label": "已看岗位",
+      "tone": "info"
+    },
+    "resume_ready": {
+      "label": "已改好简历",
+      "tone": "info"
+    },
+    "form_prefilled": {
+      "label": "网申已预填 · 待核对",
+      "tone": "warning"
+    },
+    "submitted": {
+      "label": "已投递",
+      "tone": "ok"
+    },
+    "assessment": {
+      "label": "笔试 / 测评",
+      "tone": "info"
+    },
+    "interview": {
+      "label": "面试推进中",
+      "tone": "ok"
+    },
+    "offer": {
+      "label": "已拿 Offer",
+      "tone": "ok"
+    },
+    "archived": {
+      "label": "暂未通过 / 归档",
+      "tone": "neutral"
+    }
+  },
+  "jobs": [
+    {
+      "id": "job-demo-1",
+      "company": "某本地生活大厂",
+      "role": "智能商业分析师（BA/DS）",
+      "batch": "春招提前批",
+      "city": "北京 / 上海",
+      "deadline": "滚动招录",
+      "matchScore": 93,
+      "matchTag": "高匹配 · 优先投",
+      "referralCode": "SPRING2027A",
+      "url": "https://example.com/campus/ba-ds-2027",
+      "loginMethod": "微信扫码 / 手机验证码",
+      "status": "form_prefilled",
+      "resumeTitle": "本地生活大厂 · 智能商业分析师 定制版",
+      "resumeFile": "02_定制简历/本地生活大厂_智能商业分析师_定制简历.md",
+      "updatedAt": "12-06 13:10",
+      "notes": "已完成网申主体字段预填，确认 GPA 下拉与附件后即可提交。",
+      "steps": {
+        "jdRead": true,
+        "resumeTailored": true,
+        "formPrefilled": true,
+        "humanReviewed": false
+      },
+      "jdHighlights": [
+        "参与业务规划、策略制定、经营分析与 A/B 实验科学评估",
+        "熟练使用 SQL / Python 等分析工具，具备扎实商业洞察能力",
+        "加分项：大模型辅助行业研究、自动周报、Text-to-SQL 等实战经验"
+      ],
+      "tailorFocus": "前置 SQL 120 万条新客漏斗归因与 A/B 实验结果，放大 LLM 差评周报工具与行业单店模型研究项目。",
+      "resumeDiff": [
+        {
+          "section": "第一段实习表达聚焦",
+          "before": "通用写法：平铺日常取数、经营看板维护与辅助分析工作",
+          "after": "定制强化：前置「120 万条新客漏斗拆解 → 定位 41% 流失卡点 → A/B 实验验证首单转化 +2.8pp」完整因果链",
+          "reason": "精准对标岗位对经营归因、实验评估与量化产出的核心要求"
+        },
+        {
+          "section": "AI + 商分项目篇幅扩展",
+          "before": "校园研究项目放末尾，仅 1 句泛泛概括",
+          "after": "定制强化：展开「12 家连锁消费企业单店模型 + 自然语言查数（Text-to-SQL）原型」，直击岗位加分项",
+          "reason": "直接命中岗位优先要求中的大模型辅助商业研究与智能查数经验"
+        }
+      ],
+      "formAudit": [
+        {
+          "field": "账号扫码登录",
+          "value": "微信扫码完成登录",
+          "mode": "manual_takeover",
+          "note": "弹出登录墙时自动停下，点击「接管」扫码后交回继续"
+        },
+        {
+          "field": "基本资料与教育背景",
+          "value": "应用统计硕士 · 2027年6月毕业 · GPA 3.78（前 15%）",
+          "mode": "auto",
+          "note": "已自动填入姓名、联系方式、硕本时间线与专业成绩"
+        },
+        {
+          "field": "实习与项目经历描述",
+          "value": "已按本岗定制版简历填入 2 段实习 + 1 段核心项目",
+          "mode": "auto",
+          "note": "逐栏精准填入文本框，避免 PDF 解析错行与漏段"
+        },
+        {
+          "field": "开放问答题（岗位理解与动机）",
+          "value": "结合漏斗归因案例与 AI 商分实践生成 260 字作答",
+          "mode": "auto",
+          "note": "读取本地真实反思素材剪裁，无模板套话"
+        },
+        {
+          "field": "最终提交按钮前",
+          "value": "已停在提交前等待核对",
+          "mode": "manual_takeover",
+          "note": "强制交回本人通读检查、上传附件后再决定是否提交"
+        }
+      ],
+      "humanChecklist": [
+        {
+          "id": "c1",
+          "text": "核对定制简历无编造经历或夸大数字",
+          "done": true
+        },
+        {
+          "id": "c2",
+          "text": "接管扫码登录并确认表单自动填充完整",
+          "done": true
+        },
+        {
+          "id": "c3",
+          "text": "复查院校/日期下拉框与附件简历",
+          "done": false
+        },
+        {
+          "id": "c4",
+          "text": "确认无误后亲手点击最终提交",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "job-demo-2",
+      "company": "某头部内容社区",
+      "role": "增长策略产品经理（2027届）",
+      "batch": "2027届春招提前批",
+      "city": "上海",
+      "deadline": "2026-12-31",
+      "matchScore": 89,
+      "matchTag": "高匹配 · 优先投",
+      "referralCode": "B27GROWTH",
+      "url": "https://example.com/campus/growth-pm-2027",
+      "loginMethod": "账号扫码 / 短信登录",
+      "status": "form_prefilled",
+      "resumeTitle": "头部内容社区 · 增长策略产品经理 定制版",
+      "resumeFile": "02_定制简历/头部内容社区_增长策略产品经理_定制简历.md",
+      "updatedAt": "12-06 13:12",
+      "notes": "与第一家完全不同的经历排序，开放题已结合社区生态与增长经历自动预填。",
+      "steps": {
+        "jdRead": true,
+        "resumeTailored": true,
+        "formPrefilled": true,
+        "humanReviewed": false
+      },
+      "jdHighlights": [
+        "负责用户拉新、留存与新用户 Onboarding 引导链路设计",
+        "参与内容推荐分层策略与 Push 召回测试，对回访指标负责",
+        "加分项：熟悉内容社区文化、数据敏感、熟练使用 AI 工具"
+      ],
+      "tailorFocus": "将内容社区分层推荐、Push 召回与新人引导经历提至首段，突出产品落地与留存结果。",
+      "resumeDiff": [
+        {
+          "section": "两段实习先后排序对调",
+          "before": "原母版：商业分析实习排第 1，内容社区实习排第 2",
+          "after": "定制重排：将「内容分发分层 + Push 召回 + 新人首日引导上线」置顶为第一核心经历",
+          "reason": "高度对标岗位增长体系、内容分层与新用户链路职责"
+        },
+        {
+          "section": "第二段实习叙事视角切换",
+          "before": "原母版：侧重 SQL 清洗、看板搭建与取数效率",
+          "after": "定制重排：切换为「识别领券流失痛点 → 推动承接页改版上线 → 7 日留存 +1.9pp」产品闭环视角",
+          "reason": "从数分视角自然转向增长策略产品的 Owner 落地视角"
+        }
+      ],
+      "formAudit": [
+        {
+          "field": "账号扫码登录",
+          "value": "扫码登录完成",
+          "mode": "manual_takeover",
+          "note": "人工接管 1 秒扫码后交回继续"
+        },
+        {
+          "field": "基础信息与教育经历",
+          "value": "跨站点直接复用同一份档案库",
+          "mode": "auto",
+          "note": "无需重复手填学校、专业、成绩和联系方式"
+        },
+        {
+          "field": "实习经历与产品项目",
+          "value": "已自动填入本岗定制版增长与社区描述",
+          "mode": "auto",
+          "note": "与商业分析版本严格隔离，一岗一版不混投"
+        },
+        {
+          "field": "开放问答（对社区与增长岗的理解）",
+          "value": "结合社区分层与新人引导经历自动预填",
+          "mode": "auto",
+          "note": "补齐普通简历解析填不了的开放问答题"
+        },
+        {
+          "field": "志愿确认与最终提交",
+          "value": "停在提交前待本人把关",
+          "mode": "manual_takeover",
+          "note": "每人限投 2 个志愿，最后一步必须人工确认"
+        }
+      ],
+      "humanChecklist": [
+        {
+          "id": "b1",
+          "text": "核对两份定制简历重点已清晰区分",
+          "done": true
+        },
+        {
+          "id": "b2",
+          "text": "通读开放题回答确认口吻自然真实",
+          "done": false
+        },
+        {
+          "id": "b3",
+          "text": "核对志愿顺序后亲手提交",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "job-demo-3",
+      "company": "某智能硬件大厂",
+      "role": "AI 数据分析实习生（可转正）",
+      "batch": "春招转正实习",
+      "city": "北京 / 南京",
+      "deadline": "2027-01-15",
+      "matchScore": 87,
+      "matchTag": "高匹配 · 推荐投",
+      "referralCode": "AI2027REF",
+      "url": "https://example.com/campus/ai-da-2027",
+      "loginMethod": "手机验证码登录",
+      "status": "interview",
+      "resumeTitle": "智能硬件大厂 · AI 数据分析 定制版",
+      "resumeFile": "02_定制简历/智能硬件大厂_AI数据分析_定制简历.md",
+      "updatedAt": "12-06 11:40",
+      "notes": "已约下周三 15:00 一面，重点复习漏斗归因逻辑与大模型差评聚类方案。",
+      "steps": {
+        "jdRead": true,
+        "resumeTailored": true,
+        "formPrefilled": true,
+        "humanReviewed": true
+      },
+      "jdHighlights": [
+        "搭建核心用户行为与设备活跃指标体系，输出异常归因分析",
+        "使用 Python 与大模型工具提升反馈分类与周报自动化效率"
+      ],
+      "tailorFocus": "突出 Python 自动化数据处理、指标监控看板与大模型差评聚类效率提升。",
+      "resumeDiff": [
+        {
+          "section": "技能栈与自动化产出置顶",
+          "before": "工具与自动化经验分散在各段末尾",
+          "after": "定制强化：提炼「SQL 模板周省 4 小时 + 大模型自动处理 3,000+ 反馈」量化提效成果",
+          "reason": "直击岗位对数据自动化与 AI 提效工具的明确诉求"
+        }
+      ],
+      "formAudit": [
+        {
+          "field": "全表基础与经历字段",
+          "value": "已自动预填并经人工核对提交",
+          "mode": "auto",
+          "note": "人工核对日期下拉与附件后亲手点击提交"
+        },
+        {
+          "field": "最终提交与面试推进",
+          "value": "已完成投递并收到一面邀约",
+          "mode": "manual_takeover",
+          "note": "可点下方「复制面试复盘话术」生成针对本岗的追问清单"
+        }
+      ],
+      "humanChecklist": [
+        {
+          "id": "h1",
+          "text": "核对简历改写与网申内容无误",
+          "done": true
+        },
+        {
+          "id": "h2",
+          "text": "人工核对后已提交并记录一面时间",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "job-demo-4",
+      "company": "某头部消费电商",
+      "role": "商业分析管培生（2027届）",
+      "batch": "春招提前批",
+      "city": "上海 / 杭州",
+      "deadline": "2027-01-20",
+      "matchScore": 84,
+      "matchTag": "匹配良好 · 待填表",
+      "referralCode": "",
+      "url": "https://example.com/campus/ec-ba-2027",
+      "loginMethod": "微信扫码登录",
+      "status": "resume_ready",
+      "resumeTitle": "头部消费电商 · 商业分析管培生 定制版",
+      "resumeFile": "02_定制简历/头部消费电商_商业分析管培生_定制简历.md",
+      "updatedAt": "12-06 12:30",
+      "notes": "批量定制简历已完成，待下一轮批量打开网申页预填。",
+      "steps": {
+        "jdRead": true,
+        "resumeTailored": true,
+        "formPrefilled": false,
+        "humanReviewed": false
+      },
+      "jdHighlights": [
+        "关注消费品 GMV、补贴 ROI、复购率与单店模型经营诊断",
+        "具备跨部门协同推动业务方案落地的沟通表达能力"
+      ],
+      "tailorFocus": "突出消费零售单店模型分析、补贴 ROI 看板与跨部门推动改版落地案例。",
+      "resumeDiff": [
+        {
+          "section": "经营指标关键词对齐",
+          "before": "偏通用互联网转化指标描述",
+          "after": "定制强化：明确呈现 GMV、补贴 ROI、复购率与 12 家连锁消费企业单店坪效对比",
+          "reason": "贴合消费电商商业分析管培生对经营财务敏感度的要求"
+        }
+      ],
+      "formAudit": [
+        {
+          "field": "账号登录与表单预填",
+          "value": "等待下一轮批量预填",
+          "mode": "pending",
+          "note": "可点右上角「复制投递话术」直接跑网申自动预填"
+        },
+        {
+          "field": "提交前核对红线",
+          "value": "提交前强制停机交回本人",
+          "mode": "manual_takeover",
+          "note": "始终把最后一关留给本人"
+        }
+      ],
+      "humanChecklist": [
+        {
+          "id": "e1",
+          "text": "核对定制简历无编造内容",
+          "done": true
+        },
+        {
+          "id": "e2",
+          "text": "批量预填网申表后核对提交",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "job-demo-5",
+      "company": "某出行科技平台",
+      "role": "策略运营（春招提前批）",
+      "batch": "春招提前批",
+      "city": "北京",
+      "deadline": "2027-01-31",
+      "matchScore": null,
+      "matchTag": "队列中 · 待批量评估",
+      "referralCode": "",
+      "url": "https://example.com/campus/ops-strategy-2027",
+      "loginMethod": "手机验证码登录",
+      "status": "queued",
+      "resumeTitle": "出行科技平台 · 策略运营 定制版",
+      "resumeFile": "02_定制简历/出行科技平台_策略运营_定制简历.md",
+      "updatedAt": "12-06 13:15",
+      "notes": "刚批量加入队列，待评估匹配度与定制改简历。",
+      "steps": {
+        "jdRead": false,
+        "resumeTailored": false,
+        "formPrefilled": false,
+        "humanReviewed": false
+      },
+      "jdHighlights": [
+        "等待批量打开岗位页拆解核心职责与加分项"
+      ],
+      "tailorFocus": "待评估匹配度后自动决定重点放大用户召回实验还是供需策略分析。",
+      "resumeDiff": [
+        {
+          "section": "批量队列待处理",
+          "before": "母版通用简历",
+          "after": "运行批量处理话术后自动生成本岗定制改写与差异对照",
+          "reason": "支持多岗位按队列批量评估、定制与预填"
+        }
+      ],
+      "formAudit": [
+        {
+          "field": "批量待预填",
+          "value": "加入队列后按顺序自动读取档案库填写",
+          "mode": "pending",
+          "note": "遇登录与提交前自动停下交回人工"
+        }
+      ],
+      "humanChecklist": [
+        {
+          "id": "q1",
+          "text": "评估岗位匹配度决定是否优先投递",
+          "done": false
+        },
+        {
+          "id": "q2",
+          "text": "核对定制简历与预填网申表",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "profileFields": [
+    {
+      "group": "基本资料",
+      "key": "姓名",
+      "value": "张同学（示例）"
+    },
+    {
+      "group": "基本资料",
+      "key": "毕业届别与时间",
+      "value": "2027 届应届硕士（2027年6月毕业）"
+    },
+    {
+      "group": "基本资料",
+      "key": "手机号",
+      "value": "138-****-2027"
+    },
+    {
+      "group": "基本资料",
+      "key": "常用邮箱",
+      "value": "candidate@example.com"
+    },
+    {
+      "group": "基本资料",
+      "key": "出生年月 / 政治面貌",
+      "value": "2003年4月 / 共青团员"
+    },
+    {
+      "group": "基本资料",
+      "key": "生源地 / 现居城市",
+      "value": "江苏南京 / 上海市"
+    },
+    {
+      "group": "教育背景",
+      "key": "硕士院校与专业",
+      "value": "华东某 985 高校｜应用统计（金融与商业数据方向）｜2025.09–2027.06"
+    },
+    {
+      "group": "教育背景",
+      "key": "硕士成绩与排名",
+      "value": "GPA 3.78 / 4.0（专业前 15%）"
+    },
+    {
+      "group": "教育背景",
+      "key": "本科院校与专业",
+      "value": "华东某 985 高校｜经济学｜2021.09–2025.06（GPA 3.72）"
+    },
+    {
+      "group": "教育背景",
+      "key": "英语成绩",
+      "value": "CET-6（592 分）"
+    },
+    {
+      "group": "投递意向",
+      "key": "意向城市",
+      "value": "第一志愿 上海，第二志愿 北京"
+    },
+    {
+      "group": "投递意向",
+      "key": "可实习与到岗时间",
+      "value": "2027年1月起可连续实习 4–6 个月，每周出勤 4–5 天"
+    },
+    {
+      "group": "个人技能",
+      "key": "常用工具与技能",
+      "value": "SQL、Python、Excel 建模、Tableau / PowerBI、大模型辅助分析与工作流搭建"
+    }
+  ],
+  "experiences": [
+    {
+      "title": "某本地生活消费平台 · 商业分析与用户增长实习生",
+      "period": "2026.06 – 2026.09｜上海",
+      "fitAngles": "适合突出：数据分析 / 转化漏斗 / 实验复盘 / AI 提效",
+      "bullets": [
+        "分析近 6 个月 120 万条新客下单链路数据，定位领券核销跳转多一步导致次日流失（41%），协同产品与运营精简承接页并通过实验验证：首单转化提升 2.8 个百分点，7 日留存提升 1.9 个百分点。",
+        "维护城市维度核心经营看板并沉淀取数模板，每周为团队省下约 4 小时重复取数。",
+        "用大模型辅助搭建用户差评自动归类与周报工具，每周处理 3,000+ 条反馈，人工翻评论整理从半天缩到 20 分钟。"
+      ]
+    },
+    {
+      "title": "某青年内容兴趣社区 · 内容生态与策略运营实习生",
+      "period": "2025.11 – 2026.03｜上海",
+      "fitAngles": "适合突出：用户增长 / 内容推荐分层 / 新人引导 / 跨团队落地",
+      "bullets": [
+        "按活跃度与兴趣划分 4 组人群，协同算法与策略产品做首页推荐位与消息召回测试，低活人群 7 日回访率提升 4.1%。",
+        "拆解 3 家主流内容社区新人引导与互动玩法，推动首日兴趣卡片精简上线，新注册用户首日互动率提升 3.4%。",
+        "追踪 200+ 中腰部潜力创作者更新表现并优化触达节奏，专题期创作者月留存提高 6%。"
+      ]
+    },
+    {
+      "title": "消费行业商业研究智能辅助课题 · 核心成员",
+      "period": "2026.03 – 2026.05｜校园研究项目",
+      "fitAngles": "适合突出：行业研究 / 单店模型 / AI 查数与对比报告",
+      "bullets": [
+        "整理 12 家上市餐饮与零售企业公开年报与单店模型数据，搭出自然语言查数与同业横评摘要小工具，获校级商业分析竞赛二等奖。"
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "oq-ba",
+      "title": "为什么想做商业分析 / 数据分析？",
+      "fit": "适合数据与经营分析类岗位",
+      "content": "我最喜欢把模糊的业务体感拆成可验证的数据链路。在实习期间，团队一开始以为新客不下单是券面额不够大，我跑完漏斗才发现真正卡点是领券后跳转多了一步，改顺承接路径而不是多烧补贴就拉动了首单转化。平时也在持续把大模型用在差评归因和行业单店对比里，希望能在业务场景更丰富的团队里继续打磨。"
+    },
+    {
+      "id": "oq-growth",
+      "title": "为什么想做用户增长 / 策略产品？",
+      "fit": "适合增长、产品与用户运营类岗位",
+      "content": "在两段实习里，我都完整参与了从数据找问题到推动改版上线的过程，包括低活召回分层测试和新用户首日引导优化。比起只交一份分析结论，我更在意方案上线后用户回访和留存是不是真的变好了；自己也是内容社区长期深度用户，习惯用 AI 工具加快竞品拆解和反馈整理。"
+    },
+    {
+      "id": "oq-challenge",
+      "title": "遇到挫折怎么解决 / 最有成就感的一件事？",
+      "fit": "网申高频通用行为题",
+      "content": "搭大模型差评周报工具时，第一版直接把原始评论丢给模型，归类太散，业务方根本用不起来。后来我先抽样看完 200 条高频差评，跟业务方对齐出一套固定的三级归因维度，再做分类加抽检，团队才真正每周用起来。这件事让我明白，工具只是手段，先搞清业务真正要看什么问题更重要。"
+    }
+  ],
+  "sopSteps": [
+    {
+      "step": "1",
+      "title": "放进自己的简历和证件照，一键建档",
+      "detail": "把你的 PDF 或 Word 简历与一寸照放进个人资料文件夹，发一句建档话术即可自动清空示例、提炼档案并补齐网申常问项。"
+    },
+    {
+      "step": "2",
+      "title": "批量导入目标岗位，先算匹配度再排优先级",
+      "detail": "一次粘贴 3 到 10 个春招提前批链接，先自动读要求、算匹配度并标出优先投递顺序，告别盲目海投。"
+    },
+    {
+      "step": "3",
+      "title": "批量一岗一版定制改简历 + 自动预填网申表",
+      "detail": "只基于真实经历按岗位批量生成独立定制简历，并依次打开网申页预填基础资料、经历与开放题；遇到登录、传附件或最终提交前强制停住交回本人。"
+    },
+    {
+      "step": "4",
+      "title": "一屏追踪漏斗、内推码、笔面试与复盘",
+      "detail": "所有岗位进度、改写对照与填写明细全部沉淀在本地工作台里，进面试后还能对照当初投的那版简历一键生成面试追问清单。"
+    }
+  ]
+};
+/* === WORKBENCH_DATA_END === */
+  </script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "spring_workbench_state_v5";
+      const diskData = window.SPRING_WORKBENCH_DATA;
+      if (!diskData) return;
+
+      function fingerprint(obj) {
+        const s = JSON.stringify(obj);
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      const diskHash = fingerprint(diskData);
+      let state = structuredClone(diskData);
+      let hasLocalEdits = false;
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.diskHash === diskHash && parsed.data) {
+            state = parsed.data;
+            hasLocalEdits = true;
+          }
+        }
+      } catch (_) {}
+
+      let selectedJobId = state.jobs[0]?.id || null;
+
+      function persistState() {
+        hasLocalEdits = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ diskHash, data: state }));
+        } catch (_) {}
+        renderSyncLabel();
+      }
+
+      let toastTimer = null;
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2200);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg || "已复制到剪贴板");
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg || "已复制到剪贴板");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function nowShort() {
+        return new Date().toLocaleString("zh-CN", { hour12: false }).slice(5, 16).replace("/", "-");
+      }
+
+      function companyAvatarStyle(name) {
+        if (name.includes("美团") || name.includes("本地生活")) return { bg: "#fef3c7", fg: "#92400e", ch: name.includes("美团") ? "美" : "生" };
+        if (name.includes("哔哩") || name.toUpperCase().includes("B站") || name.includes("内容社区")) return { bg: "#fce7f3", fg: "#9d174d", ch: name.includes("内容社区") ? "社" : "B" };
+        if (name.includes("小米") || name.includes("智能硬件")) return { bg: "#ffedd5", fg: "#9a3412", ch: name.includes("智能硬件") ? "硬" : "米" };
+        if (name.includes("京东") || name.includes("消费电商")) return { bg: "#dbeafe", fg: "#1e40af", ch: name.includes("消费电商") ? "商" : "京" };
+        if (name.includes("出行")) return { bg: "#d1fae5", fg: "#065f46", ch: "行" };
+        if (name.includes("携程")) return { bg: "#dbeafe", fg: "#1e40af", ch: "携" };
+        const palettes = [
+          { bg: "#d1fae5", fg: "#065f46" },
+          { bg: "#e0e7ff", fg: "#3730a3" },
+          { bg: "#fef3c7", fg: "#92400e" },
+          { bg: "#f1f5f9", fg: "#334155" }
+        ];
+        const cleaned = (name || "岗").replace(/^某(头部)?/, "");
+        const idx = Array.from(cleaned || "岗").reduce((a, c) => a + c.charCodeAt(0), 0) % palettes.length;
+        return { ...palettes[idx], ch: (cleaned || "岗").slice(0, 1) };
+      }
+
+      function buildJobPrompt(job) {
+        const refLine = job.referralCode ? `（内推码：${job.referralCode}，如网申表有内推码栏位请一并填入）` : "";
+        return `按工作台规则帮我跑这个岗位：【${job.company} · ${job.role}】${refLine}\n岗位链接：${job.url}\n\n1. 先打开岗位页读完整要求，严格基于我个人资料里的母版简历改一版贴合这个岗位的定制简历（绝不编造经历），并列出改了哪 3 处；\n2. 接着点进网申页，弹登录框时先停下来让我接管扫码；进去后结合刚改好的定制简历、网申补充资料和一寸证件照，依次自动填写基本资料、教育与实习项目以及开放题；遇到选不准的下拉框、要传附件或者最后点提交之前，一定要停下来让我核对，千万不要自动提交；\n3. 跑完顺手把最新进度、改写对比和填表情况同步更新到春招工作台。`;
+      }
+
+      function buildInterviewPrompt(job) {
+        return `【${job.company} · ${job.role}】准备进入面试了。请按工作台规则，读取我当初投这家用的定制简历、岗位核心要求以及我记的备忘，帮我整理一份针对这个岗位的面试准备清单：包含 1 分钟自我介绍框架、5 个最可能被深挖的简历追问与回答要点。`;
+      }
+
+      function renderRailProfile() {
+        document.getElementById("workbenchTitle").textContent = state.workbenchTitle || "春招投递工作台";
+        const card = document.getElementById("railCandidateCard");
+        const nameField = (state.profileFields || []).find(f => f.key === "姓名");
+        const gradField = (state.profileFields || []).find(f => f.key.includes("毕业"));
+        const displayName = (nameField && nameField.value) || (state.ownerLabel || "待建档").split("·")[0].trim();
+        const displayMeta = (gradField && gradField.value) || state.ownerLabel || "放进简历即可自动建档";
+
+        const resolvedPhotoSrc = (state.idPhoto && state.idPhoto.src)
+          ? (state.idPhoto.src.startsWith("data:") ? state.idPhoto.src : (state.isDemo && window.__DEFAULT_ID_PHOTO__ ? window.__DEFAULT_ID_PHOTO__ : state.idPhoto.src))
+          : "";
+        const photoHtml = resolvedPhotoSrc
+          ? `<img class="rail-photo" src="${escapeHtml(resolvedPhotoSrc)}" onerror="if(window.__DEFAULT_ID_PHOTO__ && !this.dataset.fb){this.dataset.fb='1';this.src=window.__DEFAULT_ID_PHOTO__;}" alt="${escapeHtml(displayName)}一寸证件照">`
+          : `<div class="rail-photo-empty">一寸照</div>`;
+
+        card.innerHTML = `
+          ${photoHtml}
+          <div style="min-width: 0;">
+            <p class="candidate-name">${escapeHtml(displayName)}</p>
+            <p class="candidate-meta">${escapeHtml(displayMeta)}</p>
+          </div>`;
+      }
+
+      function renderSyncLabel() {
+        const el = document.getElementById("syncStatusLabel");
+        el.textContent = hasLocalEdits
+          ? `已暂存修改 · ${state.dataVersion}`
+          : `同步于 ${state.dataVersion}`;
+      }
+
+      function renderBentoAndRing() {
+        const total = state.jobs.length;
+        const resumes = state.jobs.filter(j =>
+          j.steps.resumeTailored ||
+          ["resume_ready", "form_prefilled", "submitted", "assessment", "interview", "offer"].includes(j.status)
+        ).length;
+        const prefilled = state.jobs.filter(j =>
+          j.steps.formPrefilled ||
+          ["form_prefilled", "submitted", "assessment", "interview", "offer"].includes(j.status)
+        ).length;
+        const waitingTakeover = state.jobs.filter(j => j.status === "form_prefilled").length;
+        const advanced = state.jobs.filter(j =>
+          ["submitted", "assessment", "interview", "offer"].includes(j.status)
+        ).length;
+
+        document.getElementById("statTotal").textContent = String(total);
+        document.getElementById("statResumes").textContent = String(resumes);
+        document.getElementById("statPrefilled").textContent = String(prefilled);
+        document.getElementById("statSubmitted").textContent = String(advanced);
+
+        const pct = (n) => total > 0 ? Math.max(n > 0 ? 18 : 0, Math.round((n / total) * 100)) : 0;
+        document.getElementById("barTotal").style.width = total > 0 ? "100%" : "0%";
+        document.getElementById("barResumes").style.width = `${pct(resumes)}%`;
+        document.getElementById("barPrefilled").style.width = `${pct(prefilled)}%`;
+        document.getElementById("barSubmitted").style.width = `${pct(advanced)}%`;
+
+        // Sidebar ring
+        const progressRate = total > 0 ? Math.round((prefilled / total) * 100) : 0;
+        const circumference = 150.8;
+        document.getElementById("ringProgressCircle").style.strokeDashoffset = String(
+          circumference - (circumference * progressRate) / 100
+        );
+        document.getElementById("ringPercent").textContent = `${progressRate}%`;
+        document.getElementById("ringSubText").textContent = `${prefilled} / ${total} 岗已完成网申预填`;
+
+        // Takeover focus card
+        const takeoverNum = waitingTakeover > 0 ? waitingTakeover : total;
+        document.getElementById("takeoverCount").textContent = String(takeoverNum);
+        document.getElementById("takeoverHint").textContent = waitingTakeover > 0
+          ? `有 ${waitingTakeover} 个岗位已自动填好网申表，停在「提交」前等你最后核对。`
+          : "已预设登录扫码与提交前双接管红线：自动填完停住，自己把最后一关。";
+
+        const quickSpecs = [
+          { key: "姓名", shortKey: "姓名" },
+          { key: "硕士成绩与排名", shortKey: "GPA 与排名", format: v => v.replace("GPA ", "").replace(" / 4.0（专业", " · ").replace("）", "") },
+          { key: "常用邮箱", shortKey: "常用邮箱" },
+          { key: "英语成绩", shortKey: "英语水平", format: v => v.replace("（", " ").replace("）", "") }
+        ];
+        const quickGrid = document.getElementById("quickCopyGrid");
+        const quickItems = quickSpecs
+          .map(spec => {
+            const found = (state.profileFields || []).find(f => f.key === spec.key);
+            if (!found || !found.value) return null;
+            return {
+              label: spec.shortKey,
+              raw: found.value,
+              display: spec.format ? spec.format(found.value) : found.value
+            };
+          })
+          .filter(Boolean);
+        if (!quickItems.length) {
+          quickGrid.innerHTML = `<span class="item-meta" style="grid-column: 1 / -1;">放进个人简历初始化后，这里可一键复制高频资料。</span>`;
+        } else {
+          quickGrid.innerHTML = quickItems.map(item => `
+            <button type="button" class="quick-copy-btn" data-quick-copy="${escapeHtml(item.raw)}" data-quick-key="${escapeHtml(item.label)}">
+              <span class="quick-copy-key">${escapeHtml(item.label)}</span>
+              <span class="quick-copy-val tabular">${escapeHtml(item.display)}</span>
+            </button>`).join("");
+        }
+      }
+
+      function statusBadgeHtml(status) {
+        const meta = (state.statusMeta && state.statusMeta[status]) || { label: status, tone: "neutral" };
+        return `<span class="status-cell status-${escapeHtml(meta.tone)}">${escapeHtml(meta.label)}</span>`;
+      }
+
+      function renderTrack(job) {
+        const steps = [
+          { label: "看岗位", done: job.steps.jdRead },
+          { label: "改简历", done: job.steps.resumeTailored },
+          { label: "填网申", done: job.steps.formPrefilled },
+          { label: "人核对", done: job.steps.humanReviewed, warn: job.steps.formPrefilled && !job.steps.humanReviewed }
+        ];
+        return `<div class="track">${steps.map(s => `
+          <div class="track-step ${s.done ? "is-done" : ""}">
+            <div class="track-seg ${s.done ? "done" : (s.warn ? "warn" : "")}"></div>
+            <span class="track-label">${s.label}</span>
+          </div>`).join("")}</div>`;
+      }
+
+      function renderJobsList() {
+        const filter = document.getElementById("statusFilter").value;
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const container = document.getElementById("jobsListContainer");
+        const filtered = state.jobs.filter(j => {
+          const matchStatus = filter === "all" || j.status === filter;
+          const matchQuery = !query || `${j.company} ${j.role} ${j.city} ${j.referralCode || ""}`.toLowerCase().includes(query);
+          return matchStatus && matchQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-state"><strong>暂无符合条件的岗位</strong><p class="item-meta">点右上角「+ 新增目标岗位」添加任意春招链接，或在「上手流程与通用话术」用你的简历一键建档。</p></div>`;
+          renderInspector(null);
+          return;
+        }
+
+        if (!filtered.some(j => j.id === selectedJobId)) {
+          selectedJobId = filtered[0].id;
+        }
+
+        container.innerHTML = filtered.map(job => {
+          const av = companyAvatarStyle(job.company);
+          const isSel = job.id === selectedJobId;
+          const refPart = job.referralCode ? ` · 内推码 ${escapeHtml(job.referralCode)}` : "";
+          return `
+            <article class="job-card ${isSel ? "is-selected" : ""}" data-select-job="${escapeHtml(job.id)}" tabindex="0" role="button" aria-pressed="${isSel}">
+              <div class="job-card-top">
+                <div class="company-head">
+                  <div class="company-avatar" style="background-color: ${av.bg}; color: ${av.fg};">${escapeHtml(av.ch)}</div>
+                  <div style="min-width: 0;">
+                    <span class="job-company">${escapeHtml(job.company)}</span>
+                    <span class="job-role">${escapeHtml(job.role)}</span>
+                  </div>
+                </div>
+                ${statusBadgeHtml(job.status)}
+              </div>
+              ${renderTrack(job)}
+              <div class="job-meta-line tabular">
+                <span>${escapeHtml(job.batch)} · ${escapeHtml(job.city)}${refPart}</span>
+                <span class="match-score ${job.matchScore ? "" : "is-muted"}">${job.matchScore ? `匹配度 ${job.matchScore}%` : "待评估匹配"}</span>
+              </div>
+            </article>`;
+        }).join("");
+
+        const currentJob = filtered.find(j => j.id === selectedJobId) || filtered[0];
+        renderInspector(currentJob);
+      }
+
+      function renderInspector(job) {
+        const panel = document.getElementById("liveInspector");
+        if (!job) {
+          panel.innerHTML = `<div class="empty-state"><strong>选择一个目标岗位查看详情</strong><p class="item-meta">这里会直接展示该岗位的简历改写对比、网申表自动填写状态和人工把关清单。</p></div>`;
+          return;
+        }
+
+        const displayResume = job.resumeTitle || `${job.company} · ${job.role} 定制版`;
+        const modeBadge = (m) => {
+          if (m === "auto") return `<span class="status-cell status-ok">已自动填好</span>`;
+          if (m === "manual_takeover") return `<span class="status-cell status-warning">留给你把关</span>`;
+          return `<span class="status-cell status-neutral">待填写</span>`;
+        };
+
+        panel.innerHTML = `
+          <div class="inspector-head">
+            <div>
+              <h3 class="surface-title">${escapeHtml(job.company)} · ${escapeHtml(job.role)}</h3>
+              <p class="surface-sub tabular">${escapeHtml(job.batch)} · ${escapeHtml(job.city)}${job.matchScore ? ` · 匹配度 ${job.matchScore}%` : ""} · 《${escapeHtml(displayResume)}》</p>
+            </div>
+            <div class="inspector-actions">
+              <button type="button" class="btn-primary" data-insp-action="copy-prompt">复制投递话术</button>
+              <a class="btn-link btn-secondary" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">打开官网</a>
+            </div>
+          </div>
+
+          <div class="inspector-body">
+            <div>
+              <div class="inspector-section-title">
+                <span>一岗一版简历改写对比（不编造经历）</span>
+                <select id="inspStatusSelect" aria-label="切换岗位阶段">
+                  <option value="queued" ${job.status === "queued" ? "selected" : ""}>待开始</option>
+                  <option value="jd_parsed" ${job.status === "jd_parsed" ? "selected" : ""}>已看岗位</option>
+                  <option value="resume_ready" ${job.status === "resume_ready" ? "selected" : ""}>已改好简历</option>
+                  <option value="form_prefilled" ${job.status === "form_prefilled" ? "selected" : ""}>网申已预填 · 待核对</option>
+                  <option value="submitted" ${job.status === "submitted" ? "selected" : ""}>已投递</option>
+                  <option value="assessment" ${job.status === "assessment" ? "selected" : ""}>笔试 / 测评</option>
+                  <option value="interview" ${job.status === "interview" ? "selected" : ""}>面试推进中</option>
+                  <option value="offer" ${job.status === "offer" ? "selected" : ""}>已拿 Offer</option>
+                  <option value="archived" ${job.status === "archived" ? "selected" : ""}>暂未通过 / 归档</option>
+                </select>
+              </div>
+              <div class="diff-stack">
+                ${(job.resumeDiff || []).map(d => `
+                  <div class="diff-item">
+                    <div class="item-title" style="font-size: var(--text-sm);">${escapeHtml(d.section)} <span class="item-meta" style="font-weight: 400;">· ${escapeHtml(d.reason)}</span></div>
+                    <div class="diff-grid">
+                      <div class="diff-box diff-before"><strong>母版原表述：</strong>${escapeHtml(d.before)}</div>
+                      <div class="diff-box diff-after"><strong>本岗定制版：</strong>${escapeHtml(d.after)}</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="inspector-section-title">
+                <span>内置浏览器网申自动填写情况</span>
+                <span class="item-meta">登录与提交留给你接管</span>
+              </div>
+              <div class="audit-list">
+                ${(job.formAudit || []).map(f => `
+                  <div class="audit-row ${f.mode === "manual_takeover" ? "is-takeover" : ""}">
+                    <div class="audit-field">${escapeHtml(f.field)}</div>
+                    <div>${modeBadge(f.mode)}</div>
+                    <div>
+                      <div class="audit-val">${escapeHtml(f.value)}</div>
+                      <div class="audit-note">${escapeHtml(f.note)}</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="inspector-section-title">
+                <span>提交前核对清单与面试备忘</span>
+                <div class="inspector-actions">
+                  <button type="button" class="btn-quiet" data-insp-action="copy-interview">复制面试复盘话术</button>
+                  <button type="button" class="btn-quiet" data-insp-action="remove-job" style="color: var(--danger);">移出列表</button>
+                </div>
+              </div>
+              <div class="checklist" style="margin-bottom: 12px;">
+                ${(job.humanChecklist || []).map((c, idx) => `
+                  <label class="check-item">
+                    <input type="checkbox" data-insp-check="${idx}" ${c.done ? "checked" : ""}>
+                    <span>${escapeHtml(c.text)}</span>
+                  </label>`).join("")}
+              </div>
+              <div class="meta-edit-row">
+                <div class="form-field">
+                  <label for="inspReferral">内推码 / 渠道</label>
+                  <input type="text" id="inspReferral" value="${escapeHtml(job.referralCode || "")}" placeholder="有内推码记在这里">
+                </div>
+                <div class="form-field">
+                  <label for="inspDeadline">截止或下轮时间</label>
+                  <input type="text" id="inspDeadline" value="${escapeHtml(job.deadline || "")}" placeholder="例如：12-31 截止 / 周四一面">
+                </div>
+                <div class="form-field full">
+                  <label for="inspNotes">笔面试与跟进备忘</label>
+                  <textarea id="inspNotes" rows="2" placeholder="记录笔试提醒、面试追问或后续反馈...">${escapeHtml(job.notes || "")}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderFieldsTab() {
+        const photoCard = document.getElementById("idPhotoCard");
+        if (photoCard) {
+          const tab2PhotoSrc = (state.idPhoto && state.idPhoto.src)
+            ? (state.idPhoto.src.startsWith("data:") ? state.idPhoto.src : (state.isDemo && window.__DEFAULT_ID_PHOTO__ ? window.__DEFAULT_ID_PHOTO__ : state.idPhoto.src))
+            : "";
+          if (tab2PhotoSrc) {
+            photoCard.innerHTML = `
+              <img class="photo-thumb" src="${escapeHtml(tab2PhotoSrc)}" onerror="if(window.__DEFAULT_ID_PHOTO__ && !this.dataset.fb){this.dataset.fb='1';this.src=window.__DEFAULT_ID_PHOTO__;}" alt="${escapeHtml(state.idPhoto.title)}">
+              <div>
+                <div class="item-title">${escapeHtml(state.idPhoto.title)}</div>
+                <div class="item-meta tabular" style="margin-top: 3px;">${escapeHtml(state.idPhoto.spec)}</div>
+                <div class="item-meta" style="margin-top: 2px;">${escapeHtml(state.idPhoto.usage)}</div>
+              </div>`;
+          } else {
+            photoCard.innerHTML = `
+              <div class="rail-photo-empty" style="width:64px; height:90px; color: var(--ink-muted); border-color: var(--border-strong);">一寸照<br>待放资料</div>
+              <div>
+                <div class="item-title">放进你的一寸证件照</div>
+                <div class="item-meta" style="margin-top: 3px;">把蓝底或白底证件照放进个人资料文件夹，让 KerWork 初始化后自动关联到这里。</div>
+              </div>`;
+          }
+        }
+
+        const tbody = document.getElementById("fieldsTableBody");
+        tbody.innerHTML = state.profileFields.map((item, idx) => {
+          const useTextarea = String(item.value || "").length > 22;
+          const editorHtml = useTextarea
+            ? `<textarea class="field-input field-textarea" rows="2" data-field-idx="${idx}" aria-label="${escapeHtml(item.key)}" placeholder="待补充">${escapeHtml(item.value)}</textarea>`
+            : `<input type="text" class="field-input" data-field-idx="${idx}" value="${escapeHtml(item.value)}" aria-label="${escapeHtml(item.key)}" placeholder="待补充">`;
+          return `
+          <tr>
+            <th scope="row" style="min-width: 146px;">
+              <div>${escapeHtml(item.key)}</div>
+              <div class="item-meta" style="font-weight: 400;">${escapeHtml(item.group)}</div>
+            </th>
+            <td>${editorHtml}</td>
+            <td style="width: 82px; white-space: nowrap;">
+              <button type="button" class="btn-quiet" data-copy-field="${idx}">复制</button>
+            </td>
+          </tr>`;
+        }).join("");
+
+        const oqEl = document.getElementById("openQuestionsList");
+        oqEl.innerHTML = state.openQuestions.length
+          ? state.openQuestions.map((q, idx) => `
+            <div>
+              <div class="item-head">
+                <h4 class="item-title">${escapeHtml(q.title)}</h4>
+                <button type="button" class="btn-quiet" data-copy-oq="${idx}">复制素材</button>
+              </div>
+              <div class="item-meta">${escapeHtml(q.fit)}</div>
+              <p class="prose">${escapeHtml(q.content)}</p>
+            </div>`).join("")
+          : `<div class="empty-state">放进个人简历并让 KerWork 建档后，这里会自动沉淀你的网申高频开放题素材。</div>`;
+
+        const expEl = document.getElementById("experiencesList");
+        expEl.innerHTML = state.experiences.length
+          ? state.experiences.map(exp => `
+            <div>
+              <div class="item-head">
+                <h4 class="item-title">${escapeHtml(exp.title)}</h4>
+                <span class="item-meta tabular">${escapeHtml(exp.period)}</span>
+              </div>
+              <div class="item-meta">${escapeHtml(exp.fitAngles)}</div>
+              <ul class="clean-list">
+                ${exp.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+              </ul>
+            </div>`).join("")
+          : `<div class="empty-state">将你自己的简历放入个人资料文件夹后，发一句「首次建档」话术即可自动提炼经历。</div>`;
+      }
+
+      function renderSopTab() {
+        const sopEl = document.getElementById("sopStepsList");
+        sopEl.innerHTML = state.sopSteps.map(s => `
+          <div>
+            <h4 class="item-title">第 ${escapeHtml(s.step)} 步 · ${escapeHtml(s.title)}</h4>
+            <p class="prose">${escapeHtml(s.detail)}</p>
+          </div>`).join("");
+
+        const promptListEl = document.getElementById("quickPromptsList");
+        const universalPrompts = [
+          {
+            name: "首次建档 · 换成我自己的简历（第 1 次用先发这句）",
+            text: "先读一遍工作台里的规则文件。然后读取我放进个人资料文件夹的简历和一寸证件照，清空里面的示例数据，把我自己的基本资料、教育经历和实习项目整理进春招工作台；再把网申常填但我简历里没写的几项（比如政治面貌、到岗时间、意向城市、常见开放题素材）列出来问我，我答完你帮我补进档案库。"
+          },
+          {
+            name: "批量跑多岗位 · 评估匹配度 + 批量改简历 + 依次预填网申（最常用）",
+            text: "按工作台规则批量处理我新加的这几个春招岗位：\n1. [粘贴岗位链接 1]\n2. [粘贴岗位链接 2]\n3. [粘贴岗位链接 3]\n\n请你按顺序逐个打开岗位页拆解核心要求、对照我的真实母版简历给出匹配度（0-100%）和投递优先级；然后为高匹配岗位批量生成一岗一版定制简历并列清改了哪几处（绝不编造经历）；最后逐个进入网申页自动预填基本资料、教育实习项目与开放题，遇到扫码登录、传附件或点提交前强制停下让我人工接管核对，跑完把全部状态汇总更新到春招工作台。"
+          },
+          {
+            name: "单岗精投 · 针对单个心仪岗位改简历 + 自动填表",
+            text: "按工作台规则帮我跑这个岗位：[在这里粘贴招聘官网岗位链接]。先打开岗位页看清要求，严格基于我的真实母版简历改一版贴这个岗位的定制简历（绝不编造经历）并标出改了哪 3 处；再点进网申页，弹登录框时停下来让我接管扫码，进去后自动填基本资料、教育实习项目和开放题；遇到下拉选不准、要传附件或最后点提交前必须停下让我核对，别自己点提交。跑完同步更新春招工作台。"
+          },
+          {
+            name: "只定制改简历 · 暂不填网申（适合先批量准备多版简历）",
+            text: "按工作台规则先只帮我做前两步：打开这个岗位链接 [粘贴岗位链接] 看清核心要求，基于我个人资料里的母版简历单独改一版定制简历存下来，标出针对岗位要求调整了哪几处，并同步记录到春招工作台。"
+          },
+          {
+            name: "面试前快速复盘 · 对照当初投的那版简历",
+            text: "我收到 [填公司和岗位名] 的笔试/面试通知了。请对照工作台里我当初投这家用的定制简历和岗位要求，帮我整理一份面试准备清单：包含 1 分钟自我介绍框架、5 个最可能被深挖的简历追问和回答要点。"
+          }
+        ];
+        promptListEl.innerHTML = universalPrompts.map((r, i) => `
+          <div>
+            <div class="item-head">
+              <h4 class="item-title">${escapeHtml(r.name)}</h4>
+              <button type="button" class="btn-secondary" data-copy-round="${i}">复制话术</button>
+            </div>
+            <div class="prompt-box" data-round-text="${i}">${escapeHtml(r.text)}</div>
+          </div>`).join("");
+      }
+
+      // Events: Left Job Queue selection
+      const jobsContainer = document.getElementById("jobsListContainer");
+      function handleSelectJob(target) {
+        const card = target.closest("[data-select-job]");
+        if (!card) return;
+        selectedJobId = card.dataset.selectJob;
+        renderJobsList();
+      }
+      jobsContainer.addEventListener("click", (e) => handleSelectJob(e.target));
+      jobsContainer.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest("[data-select-job]");
+          if (card) {
+            e.preventDefault();
+            handleSelectJob(card);
+          }
+        }
+      });
+
+      // Events: Right Persistent Live Inspector
+      const inspector = document.getElementById("liveInspector");
+      inspector.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-insp-action]");
+        if (!btn) return;
+        const job = state.jobs.find(j => j.id === selectedJobId);
+        if (!job) return;
+        const act = btn.dataset.inspAction;
+        if (act === "copy-prompt") copyText(buildJobPrompt(job), "已复制该岗位投递话术");
+        if (act === "copy-interview") copyText(buildInterviewPrompt(job), "已复制面试复盘话术");
+        if (act === "remove-job") {
+          state.jobs = state.jobs.filter(j => j.id !== selectedJobId);
+          selectedJobId = state.jobs[0]?.id || null;
+          persistState();
+          renderBentoAndRing();
+          renderJobsList();
+          showToast("已移出该岗位");
+        }
+      });
+
+      inspector.addEventListener("change", (e) => {
+        const job = state.jobs.find(j => j.id === selectedJobId);
+        if (!job) return;
+        if (e.target.id === "inspStatusSelect") {
+          const next = e.target.value;
+          job.status = next;
+          job.steps.jdRead = next !== "queued";
+          job.steps.resumeTailored = ["resume_ready", "form_prefilled", "submitted", "assessment", "interview", "offer"].includes(next);
+          job.steps.formPrefilled = ["form_prefilled", "submitted", "assessment", "interview", "offer"].includes(next);
+          job.steps.humanReviewed = ["submitted", "assessment", "interview", "offer"].includes(next);
+          job.updatedAt = nowShort();
+          persistState();
+          renderBentoAndRing();
+          renderJobsList();
+          showToast("已更新岗位阶段");
+        } else if (e.target.matches('input[type="checkbox"][data-insp-check]')) {
+          const idx = Number(e.target.dataset.inspCheck);
+          job.humanChecklist[idx].done = e.target.checked;
+          job.steps.humanReviewed = job.humanChecklist.every(item => item.done);
+          persistState();
+          renderBentoAndRing();
+          renderJobsList();
+        }
+      });
+
+      inspector.addEventListener("input", (e) => {
+        const job = state.jobs.find(j => j.id === selectedJobId);
+        if (!job) return;
+        if (e.target.id === "inspReferral") {
+          job.referralCode = e.target.value.trim();
+          persistState();
+        } else if (e.target.id === "inspDeadline") {
+          job.deadline = e.target.value.trim();
+          persistState();
+        } else if (e.target.id === "inspNotes") {
+          job.notes = e.target.value;
+          persistState();
+        }
+      });
+
+      // Quick copy grid & jump button
+      document.getElementById("quickCopyGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-quick-copy]");
+        if (!btn) return;
+        copyText(btn.dataset.quickCopy, `已复制「${btn.dataset.quickKey}」`);
+      });
+
+      document.getElementById("jumpToArchiveBtn").addEventListener("click", () => {
+        selectTab(document.getElementById("tab-forms"), false);
+      });
+
+      // Filters
+      document.getElementById("statusFilter").addEventListener("change", renderJobsList);
+      document.getElementById("searchInput").addEventListener("input", renderJobsList);
+
+      // Tab 2 & Tab 3 interactions
+      document.getElementById("fieldsTableBody").addEventListener("input", (e) => {
+        const inp = e.target.closest("[data-field-idx]");
+        if (!inp) return;
+        state.profileFields[Number(inp.dataset.fieldIdx)].value = inp.value;
+        persistState();
+        renderRailProfile();
+        renderBentoAndRing();
+      });
+
+      document.getElementById("fieldsTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-copy-field]");
+        if (!btn) return;
+        const item = state.profileFields[Number(btn.dataset.copyField)];
+        if (item) copyText(item.value, `已复制「${item.key}」`);
+      });
+
+      document.getElementById("openQuestionsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-copy-oq]");
+        if (!btn) return;
+        const item = state.openQuestions[Number(btn.dataset.copyOq)];
+        if (item) copyText(item.content, "已复制素材内容");
+      });
+
+      document.getElementById("quickPromptsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-copy-round]");
+        if (!btn) return;
+        const box = document.querySelector(`[data-round-text="${btn.dataset.copyRound}"]`);
+        if (box) copyText(box.textContent, "已复制通用话术");
+      });
+
+      // Add Job Dialog
+      const addJobDialog = document.getElementById("addJobDialog");
+      document.getElementById("addJobBtn").addEventListener("click", () => addJobDialog.showModal());
+      document.getElementById("queueAddBtn").addEventListener("click", () => addJobDialog.showModal());
+      document.getElementById("cancelAddJobBtn").addEventListener("click", () => addJobDialog.close("cancel"));
+      addJobDialog.addEventListener("close", () => { addJobDialog.returnValue = ""; });
+
+      document.getElementById("addJobForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const company = document.getElementById("newCompany").value.trim();
+        const role = document.getElementById("newRole").value.trim();
+        const batchRaw = document.getElementById("newBatch").value.trim() || "春招提前批";
+        const deadline = document.getElementById("newDeadline").value.trim() || "滚动招录";
+        const referralCode = document.getElementById("newReferral").value.trim();
+        const url = document.getElementById("newUrl").value.trim();
+        const focus = document.getElementById("newFocus").value.trim() || "对照岗位要求提炼重点，重新排序母版经历";
+        if (!company || !role || !url) return;
+
+        const parts = batchRaw.split(/[·\s]+/).filter(Boolean);
+        const batch = parts[0] || "春招提前批";
+        const city = parts.slice(1).join(" / ") || "待定";
+        const safeName = `${company}_${role}`.replace(/[\\/:*?"<>|\s]+/g, "");
+        const newJob = {
+          id: "job-" + Date.now(),
+          company,
+          role,
+          batch,
+          city,
+          deadline,
+          referralCode,
+          url,
+          loginMethod: "扫码或验证码登录",
+          status: "queued",
+          resumeTitle: `${company} · ${role} 定制版`,
+          resumeFile: `02_定制简历/${safeName}_定制简历.md`,
+          updatedAt: nowShort(),
+          notes: "",
+          steps: { jdRead: false, resumeTailored: false, formPrefilled: false, humanReviewed: false },
+          jdHighlights: ["打开官网链接后自动提炼岗位核心要求"],
+          tailorFocus: focus,
+          resumeDiff: [
+            { section: "定制改写说明", before: "母版通用经历", after: "打开岗位页后生成本岗定制版", reason: focus }
+          ],
+          formAudit: [
+            { field: "账号登录校验", value: "遇到登录框停下交回人工扫码", mode: "manual_takeover", note: "登录后继续自动填写" },
+            { field: "经历与开放题填写", value: "读取定制简历与档案库自动填入", mode: "pending", note: "提交按钮前停住待人工核对" }
+          ],
+          humanChecklist: [
+            { id: "n1", text: "确认定制简历内容真实准确", done: false },
+            { id: "n2", text: "核对网申填写无误后再提交", done: false }
+          ]
+        };
+
+        state.jobs.unshift(newJob);
+        selectedJobId = newJob.id;
+        persistState();
+        selectTab(document.getElementById("tab-pipeline"), false);
+        renderBentoAndRing();
+        renderJobsList();
+        e.target.reset();
+        addJobDialog.close("added");
+        copyText(buildJobPrompt(newJob), `已加入【${company}】并复制投递话术`);
+      });
+
+      // Batch Import Dialog
+      const batchDialog = document.getElementById("batchImportDialog");
+      document.getElementById("batchImportBtn").addEventListener("click", () => batchDialog.showModal());
+      document.getElementById("cancelBatchBtn").addEventListener("click", () => batchDialog.close("cancel"));
+      batchDialog.addEventListener("close", () => { batchDialog.returnValue = ""; });
+
+      document.getElementById("batchImportForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rawLines = document.getElementById("batchLinesInput").value
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean);
+        if (!rawLines.length) return;
+        const defaultWave = document.getElementById("batchDefaultWave").value.trim() || "2027届春招提前批";
+        const defaultCity = document.getElementById("batchDefaultCity").value.trim() || "待定";
+        const addedJobs = [];
+        rawLines.forEach((line, idx) => {
+          const parts = line.split(/[|｜\t]/).map(s => s.trim()).filter(Boolean);
+          let company = `目标公司 ${idx + 1}`;
+          let role = "春招待拆解岗位";
+          let url = "";
+          if (parts.length >= 3) {
+            [company, role, url] = parts;
+          } else if (parts.length === 2) {
+            if (/^https?:\/\//i.test(parts[1])) {
+              company = parts[0];
+              url = parts[1];
+            } else {
+              [company, role] = parts;
+            }
+          } else if (/^https?:\/\//i.test(parts[0])) {
+            url = parts[0];
+          } else {
+            company = parts[0];
+          }
+          const safeName = `${company}_${role}`.replace(/[\\/:*?"<>|\s]+/g, "");
+          const job = {
+            id: "job-batch-" + Date.now() + "-" + idx,
+            company,
+            role,
+            batch: defaultWave,
+            city: defaultCity,
+            deadline: "待确认",
+            matchScore: null,
+            matchTag: "批量队列 · 待评估",
+            referralCode: "",
+            url: url || "https://example.com",
+            loginMethod: "扫码或验证码登录",
+            status: "queued",
+            resumeTitle: `${company} · ${role} 定制版`,
+            resumeFile: `02_定制简历/${safeName}_定制简历.md`,
+            updatedAt: nowShort(),
+            notes: "由批量导入加入队列，待评估匹配度与定制改简历。",
+            steps: { jdRead: false, resumeTailored: false, formPrefilled: false, humanReviewed: false },
+            jdHighlights: ["待批量打开岗位页拆解核心要求"],
+            tailorFocus: "待批量评估匹配度后自动聚焦相关真实经历",
+            resumeDiff: [
+              { section: "批量待定制", before: "母版通用经历", after: "执行批量话术后生成本岗定制版", reason: "批量一岗一版定制" }
+            ],
+            formAudit: [
+              { field: "账号登录校验", value: "遇登录墙停下交回人工扫码", mode: "manual_takeover", note: "登录后继续自动填写" },
+              { field: "经历与开放题预填", value: "读取定制简历与档案库自动填入", mode: "pending", note: "提交按钮前停住待人工核对" }
+            ],
+            humanChecklist: [
+              { id: "bn1", text: "确认定制简历内容真实准确", done: false },
+              { id: "bn2", text: "核对网申填写无误后再亲手提交", done: false }
+            ]
+          };
+          addedJobs.push(job);
+        });
+
+        state.jobs = [...addedJobs, ...state.jobs];
+        selectedJobId = addedJobs[0].id;
+        persistState();
+        selectTab(document.getElementById("tab-pipeline"), false);
+        renderBentoAndRing();
+        renderJobsList();
+        e.target.reset();
+        batchDialog.close("imported");
+
+        const batchPrompt = `按工作台规则批量处理我新导入的这 ${addedJobs.length} 个春招岗位：\n` +
+          addedJobs.map((j, i) => `${i + 1}. ${j.company} · ${j.role}（${j.url}）`).join("\n") +
+          `\n\n请你依次打开岗位页拆解核心要求、对照我的真实母版简历给出匹配度评分；为高匹配岗位批量生成一岗一版定制简历并列清改写对照（绝不编造经历）；再逐个进入网申页自动预填基础信息、教育实习经历和开放题，遇到扫码登录、传附件或最后提交前停下来让我人工核对，跑完把全部状态汇总更新回春招工作台。`;
+        copyText(batchPrompt, `已批量加入 ${addedJobs.length} 个岗位并复制批量执行话术`);
+      });
+
+      // Reset Demo Dialog
+      const resetDemoDialog = document.getElementById("resetDemoDialog");
+      document.getElementById("openResetBtn").addEventListener("click", () => resetDemoDialog.showModal());
+      resetDemoDialog.addEventListener("close", () => {
+        const result = resetDemoDialog.returnValue;
+        resetDemoDialog.returnValue = "";
+        if (result !== "confirm") return;
+        state.isDemo = false;
+        state.ownerLabel = "我的春招档案 · 待建档";
+        state.idPhoto = { src: "", title: "", spec: "", usage: "" };
+        state.jobs = [];
+        selectedJobId = null;
+        state.profileFields = state.profileFields.map(f => ({ ...f, value: "" }));
+        state.experiences = [];
+        state.openQuestions = [];
+        state.dataVersion = new Date().toLocaleString("zh-CN", { hour12: false }).slice(0, 16).replace(/\//g, "-");
+        persistState();
+        renderRailProfile();
+        renderBentoAndRing();
+        renderJobsList();
+        renderFieldsTab();
+        showToast("已清空示例，放进你的简历即可让 KerWork 初始化");
+      });
+
+      // Fallback light-dismiss for browsers without native closedby support
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dlg.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e, dlg); });
+          dlg.addEventListener("pointerup", (e) => { if (pressedOutside && isOutside(e, dlg)) dlg.close(); });
+        }
+      }
+
+      // Export backup
+      document.getElementById("exportDataBtn").addEventListener("click", () => {
+        const exportObj = structuredClone(state);
+        exportObj.dataVersion = new Date().toLocaleString("zh-CN", { hour12: false }).slice(0, 16).replace(/\//g, "-");
+        const content = JSON.stringify(exportObj, null, 2);
+        const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "春招进度备份.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast("已保存最新进度备份");
+      });
+
+      // Accessible Tabs + dynamic stage title + beforematch sync
+      const tablist = document.querySelector('[role="tablist"]');
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(t => document.querySelector(`[role="tabpanel"][aria-labelledby="${t.id}"]`));
+      const stageMeta = [
+        { title: "春招提前批投递指挥台", sub: "支持批量导入春招岗位，自动评估匹配度、一岗一版定制改简历并预填网申表，提交前由你统一把关。" },
+        { title: "网申表单与档案库", sub: "只维护这一次；自动填表与人工补填共用同一份资料，随时一键复制。" },
+        { title: "上手流程与通用话术", sub: "换上你自己的 PDF/Word 简历和一寸照，复制大白话即可复现全流程。" }
+      ];
+
+      function selectTab(targetTab, moveFocus) {
+        tabs.forEach((t, i) => {
+          const isSelected = t === targetTab;
+          t.setAttribute("aria-selected", String(isSelected));
+          t.toggleAttribute("focusgroupstart", isSelected);
+          t.tabIndex = isSelected ? 0 : -1;
+          const panel = panels[i];
+          if (isSelected) {
+            panel.hidden = false;
+            panel.tabIndex = 0;
+            document.getElementById("stageHeading").textContent = stageMeta[i].title;
+            document.getElementById("stageSubtitle").textContent = stageMeta[i].sub;
+          } else {
+            panel.setAttribute("hidden", "until-found");
+            panel.removeAttribute("tabindex");
+          }
+        });
+        targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (moveFocus) targetTab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener("click", () => selectTab(tab, false));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            selectTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            selectTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            selectTab(tabs[0], true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            selectTab(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.addEventListener("beforematch", () => {
+          selectTab(tabs[idx], false);
+        });
+      });
+
+      // Initial render
+      renderRailProfile();
+      renderSyncLabel();
+      renderBentoAndRing();
+      renderJobsList();
+      renderFieldsTab();
+      renderSopTab();
+    })();
+  </script>
+</body>
+</html>
