@@ -1729,7 +1729,7 @@
 /* === WORKBENCH_DATA_START === */
 // 春招工作台状态数据（由工作台规则自动维护）
 window.SPRING_WORKBENCH_DATA = {
-  "dataVersion": "2026-12-06 13:15",
+  "dataVersion": "2026-12-06 13:40",
   "isDemo": true,
   "workbenchTitle": "春招投递工作台",
   "ownerLabel": "示例档案 · 2027 届春招提前批",
@@ -1793,7 +1793,7 @@ window.SPRING_WORKBENCH_DATA = {
       "status": "form_prefilled",
       "resumeTitle": "本地生活大厂 · 智能商业分析师 定制版",
       "resumeFile": "02_定制简历/本地生活大厂_智能商业分析师_定制简历.md",
-      "updatedAt": "12-06 13:10",
+      "updatedAt": "12-06 13:36",
       "notes": "已完成网申主体字段预填，确认 GPA 下拉与附件后即可提交。",
       "steps": {
         "jdRead": true,
@@ -1806,51 +1806,57 @@ window.SPRING_WORKBENCH_DATA = {
         "熟练使用 SQL / Python 等分析工具，具备扎实商业洞察能力",
         "加分项：大模型辅助行业研究、自动周报、Text-to-SQL 等实战经验"
       ],
-      "tailorFocus": "前置 SQL 120 万条新客漏斗归因与 A/B 实验结果，放大 LLM 差评周报工具与行业单店模型研究项目。",
+      "tailorFocus": "求职意向收窄为智能商分/数据科学；前置「用数据推翻直觉假设」漏斗归因与 A/B 实验；大模型周报与 Dify Text-to-SQL 升格为核心加分项。",
       "resumeDiff": [
         {
-          "section": "第一段实习表达聚焦",
-          "before": "通用写法：平铺日常取数、经营看板维护与辅助分析工作",
-          "after": "定制强化：前置「120 万条新客漏斗拆解 → 定位 41% 流失卡点 → A/B 实验验证首单转化 +2.8pp」完整因果链",
-          "reason": "精准对标岗位对经营归因、实验评估与量化产出的核心要求"
+          "section": "1. 求职意向收窄聚焦",
+          "before": "母版并列写「商业分析 / 数据分析 / 增长策略产品」三个方向",
+          "after": "定制收窄为「智能商业分析 / 数据科学」，去掉偏增长运营方向，让岗位定位一眼对准",
+          "reason": "贴合岗位经营分析、策略制定与实验科学双主线定位"
         },
         {
-          "section": "AI + 商分项目篇幅扩展",
-          "before": "校园研究项目放末尾，仅 1 句泛泛概括",
-          "after": "定制强化：展开「12 家连锁消费企业单店模型 + 自然语言查数（Text-to-SQL）原型」，直击岗位加分项",
-          "reason": "直接命中岗位优先要求中的大模型辅助商业研究与智能查数经验"
+          "section": "2. 第一段实习强化实验与归因叙事",
+          "before": "母版平铺日常取数、漏斗诊断与经营看板维护",
+          "after": "前置「用数据推翻券面额不够大的直觉假设 → 定位 41% 流失卡点 → A/B 实验验证首单转化 +2.8pp」，GMV 与补贴 ROI 看板独立成点",
+          "reason": "对应岗位对实验中台、科学评估与数据发现规律的核心要求"
+        },
+        {
+          "section": "3. 大模型与 Dify 经历升格为明确加分项",
+          "before": "差评聚类脚本与 Dify 项目分散在末尾、偏工具描述",
+          "after": "明确标注对应「LLM 自动化报告、智能数据洞察、Text-to-SQL」应用场景，并将消费行业商业研究原型提为项目经历首条",
+          "reason": "直接命中岗位优先要求中的大模型辅助商业研究与 Agent 框架经验"
         }
       ],
       "formAudit": [
         {
           "field": "账号扫码登录",
-          "value": "微信扫码完成登录",
+          "value": "接管扫码后交回继续执行",
           "mode": "manual_takeover",
-          "note": "弹出登录墙时自动停下，点击「接管」扫码后交回继续"
+          "note": "弹出登录墙时自动停下，扫码登录完成后点继续执行"
         },
         {
-          "field": "基本资料与教育背景",
-          "value": "应用统计硕士 · 2027年6月毕业 · GPA 3.78（前 15%）",
+          "field": "志愿岗位与意向部门",
+          "value": "自动选中第一志愿与目标业务部门",
           "mode": "auto",
-          "note": "已自动填入姓名、联系方式、硕本时间线与专业成绩"
+          "note": "内置浏览器已自动填写意向部门与校招志愿"
         },
         {
-          "field": "实习与项目经历描述",
-          "value": "已按本岗定制版简历填入 2 段实习 + 1 段核心项目",
+          "field": "意向城市（多选下拉）",
+          "value": "自动输入并下拉选中「北京市」「上海市」",
           "mode": "auto",
-          "note": "逐栏精准填入文本框，避免 PDF 解析错行与漏段"
+          "note": "实测自动触发候选列表并依次完成两座城市点选"
         },
         {
-          "field": "开放问答题（岗位理解与动机）",
-          "value": "结合漏斗归因案例与 AI 商分实践生成 260 字作答",
+          "field": "定制简历与经历要点",
+          "value": "已生成一岗一版 Markdown 与 PDF 定制简历（零编造）",
           "mode": "auto",
-          "note": "读取本地真实反思素材剪裁，无模板套话"
+          "note": "按岗位拆解结果重排顺序与表达，不覆盖原始母版"
         },
         {
           "field": "最终提交按钮前",
-          "value": "已停在提交前等待核对",
+          "value": "强制停在提交前等待核对",
           "mode": "manual_takeover",
-          "note": "强制交回本人通读检查、上传附件后再决定是否提交"
+          "note": "避免盲投或覆盖已有个人投递记录，由本人核对后再决定"
         }
       ],
       "humanChecklist": [
@@ -2296,7 +2302,7 @@ window.SPRING_WORKBENCH_DATA = {
   </script>
   <script>
     (function () {
-      const STORAGE_KEY = "spring_workbench_state_v5";
+      const STORAGE_KEY = "spring_workbench_state_v6";
       const diskData = window.SPRING_WORKBENCH_DATA;
       if (!diskData) return;
 
